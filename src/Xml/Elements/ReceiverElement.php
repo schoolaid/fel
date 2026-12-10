@@ -27,8 +27,15 @@ class ReceiverElement implements XmlSerializable
     {
         $attributes = [
             ReceiverXmlTags::TaxId->value => $this->receiver->id,
-            ReceiverXmlTags::CustomerName->value => $this->receiver->name,
         ];
+
+        // El XSD declara TipoEspecial entre IDReceptor y NombreReceptor; los atributos no tienen orden, pero
+        // se emite en ese lugar para que el XML se lea como el del manual de SAT.
+        if ($this->receiver->specialType !== null) {
+            $attributes[ReceiverXmlTags::SpecialType->value] = $this->receiver->specialType->value;
+        }
+
+        $attributes[ReceiverXmlTags::CustomerName->value] = $this->receiver->name;
         
         if (!empty($this->receiver->email)) {
             $attributes[ReceiverXmlTags::EmailCustomer->value] = $this->receiver->email;
