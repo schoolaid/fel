@@ -98,6 +98,21 @@ substitute for fiscal complements (e.g. credit-note references) — those go in
 `dte:Complementos`, which the package emits from `Invoice::setReferenceNote()`
 for NCRE/NDEB only.
 
+### Receiver with CUI or passport (`TipoEspecial`)
+
+`FelReceiver` takes an optional fifth argument. Leave it out (or `null`) for a NIT or `CF`. Pass
+`ReceiverSpecialTypeEnum::CUI` when the id is a CUI (13-digit DPI) or `ReceiverSpecialTypeEnum::EXT`
+when it is a passport or foreign id (SAT: 3–18 characters, `A–Z` and `0–9`, no spaces). The XML then
+carries `TipoEspecial="CUI"` or `"EXT"` on `dte:Receptor`, as in SAT's `GT_Documento-0.2.0.xsd`.
+
+```php
+use Schoolaid\Fel\Enums\ReceiverSpecialTypeEnum;
+
+new FelReceiver('P1234567', 'guest@mail.com', 'John Smith',
+    new FelAddress('Ciudad', '01010', 'Guatemala', 'Guatemala', 'GT'),
+    ReceiverSpecialTypeEnum::EXT);
+```
+
 ## Cancellation (anulación)
 
 ```php
